@@ -71,6 +71,7 @@ summary{cursor:pointer;padding:.8rem 0}
 #esito:empty{display:none}[hidden]{display:none!important}
 @media(min-width:60rem){.riga:has(.codici):not(.una){grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.riga:not(.una) .codici{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.riga:not(.una) .codici:has(>span:nth-child(3)){grid-template-columns:1.9fr 1fr 1fr 1fr}.riga:not(.una) .codici:has(>span:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:36rem){.viste{gap:.4rem}.viste .tasto{flex:1 1 min-content;padding:.4rem .25rem;font-size:.9rem;line-height:1.3;white-space:normal;overflow-wrap:normal}.viste #vista-elenco{flex-basis:5rem}.schema{grid-template-columns:repeat(3,1fr)}.schema b{font-size:min(1.45rem,5.6vw)}.gruppi{grid-template-columns:minmax(0,1fr)}.riga.una:not(.corta){grid-template-columns:minmax(0,1fr)}.riga.azione{grid-template-columns:3.2rem minmax(0,1fr)}.esempio{grid-column:2}.operatore dl{grid-template-columns:7rem minmax(0,1fr);gap:.15rem .6rem}.codici{gap:.4rem}button.codice{padding:.35rem .5rem}.scheda dl{grid-template-columns:minmax(0,1fr);gap:0}.scheda dd{margin-bottom:.5rem}.riga.riga.corta{grid-template-columns:7.5rem minmax(0,1fr)}.riga:not(.corta,.servizio,.azione){grid-template-columns:minmax(0,1fr)}h1{font-size:2.2rem}}
+@media(max-width:22.5rem){.operatore dl{grid-template-columns:5.6rem minmax(0,1fr)}}
 .vs h2{margin:1.6rem 0 .8rem}.vs h2:focus{outline:none}
 .vs-caricata{margin:-.4rem 0 .8rem}.vs-caricata:empty{display:none}
 .vs .cod{white-space:normal;overflow-wrap:anywhere;line-height:1.3}
@@ -174,7 +175,7 @@ const OPERATORI = {
   "Vodafone": {segreteria: m => m && "+3934" + m, scritta: "+39 34 + il tuo numero", ascolto: "42020", credito: "app o 190", nota: "##002# ferma la segreteria, ma il 42020 resta attivo: per chiuderla del tutto chiama il 42070.", avviso: "Chiamami: già attivo. Non arriva se chi chiama lascia un messaggio in segreteria.", costo: "Compreso nelle offerte mensili. Con un piano a consumo, 12 centesimi nei giorni in cui arriva un avviso."},
   "WindTre": {segreteria: m => m && "+3932" + m, scritta: "+39 32 + il tuo numero", ascolto: "4200", credito: "4242", nota: "La segreteria è in dismissione graduale, senza una data. *#004# controlla le tre deviazioni insieme.", avviso: "Ti ho cercato: si accende al 403020. Funziona con la segreteria, non con una deviazione verso un altro numero.", costo: "Gratuito nelle offerte che lo includono. Negli altri casi dipende dal piano.", estratti: true},
   "Very": {scritta: "non c'è", ascolto: "non c'è", credito: "1929", nota: "Usa i codici standard; per spegnere una deviazione indica #21#.", avviso: "Ti ho cercato: si accende al 403020.", costo: "Gratuito.", estratti: true},
-  "iliad": {segreteria: () => "+393518995012", scritta: "+39 351 899 5012", ascolto: "401", credito: "400", nota: "##002# disattiva anche l'SMS delle chiamate perse.", avviso: "Mi richiami: funziona solo se la segreteria risponde quando il telefono è spento (62) e non quando non rispondi (61) o sei occupato (67).", costo: "Incluso nell'offerta."},
+  "iliad": {segreteria: () => "+393518995012", scritta: "+39 351 899 5012", ascolto: "401", credito: "400", nota: "##002# disattiva anche l'SMS delle chiamate perse. Per riattivarlo, insieme alla segreteria, digita **62*+393518995012#.", avviso: "Mi richiami: funziona solo se la segreteria risponde quando il telefono è spento (62) e non quando non rispondi (61) o sei occupato (67).", costo: "Incluso nell'offerta."},
   "Fastweb": {segreteria: () => "3756004410", scritta: "375 600 4410", ascolto: "4141", credito: "4046", nota: "La segreteria non riceve messaggi finché non imposti il PIN al 4141.", avviso: "Ti ho cercato: già attivo, *181# lo controlla e *181*1# lo riaccende. Alcuni clienti segnalano che non arriva.", costo: "Gratuito."},
   "CoopVoce": {segreteria: () => "3534000100", scritta: "353 400 0100", ascolto: "424388", credito: "4243688", nota: "Su iPhone la segreteria si accende e si spegne solo chiamando il 188.", avviso: "LoSai: si accende al 4244320. Non funziona all'estero e non funziona con la segreteria o altre deviazioni.", costo: "Gratuito."},
   "PosteMobile": {segreteria: () => "+393711000222", scritta: "+39 371 100 0222", ascolto: "427242", credito: "401212", nota: "Il numero della segreteria è cambiato nel 2026, con il passaggio alla rete TIM.", avviso: "Ti Cerco: già attivo. Non arriva se chi chiama lascia un messaggio in segreteria.", costo: "Gratuito."},
@@ -225,7 +226,7 @@ const SEZIONI = [
     ["Tutte quelle in uscita", 33], ["In uscita verso l'estero", 331], ["In uscita verso l'estero, tranne l'Italia", 332], ["Tutte quelle in entrata", 35], ["In entrata quando sei all'estero", 351],
   ].map(([t, n]) => [t, ["Attiva", `*${n}*{password}#`], ["Spegni", `#${n}*{password}#`]]).concat([["Controlla se un blocco è acceso", ...[33, 331, 332, 35, 351].map(n => ["", `*#${n}#`])], ["Tutti i blocchi", ["Spegni", "#330*{password}#"]], ["Cambia la password dei blocchi", ["", "**03*330*{vecchia}*{nuova}*{nuova}#"]]])},
   {titolo: "Numeri e servizi di ogni operatore", intro: "L'SMS delle chiamate perse ti dice chi ha chiamato mentre il telefono era spento o senza rete.", corpo: operatori, fine: "Non digitare un codice che ti detta uno sconosciuto. Con **21* le tue chiamate arrivano a lui, comprese quelle con i codici di verifica."},
-  {titolo: "Configurazioni", intro: "Prima di ogni configurazione digita ##002#, che cancella tutte le deviazioni, segreteria compresa. Per riattivare la segreteria digita **004* seguito dal suo numero e #. Con iliad usa 62 al posto di 004, altrimenti non ricevi l'SMS delle chiamate perse.", ricette: [
+  {titolo: "Configurazioni", intro: "Prima di ogni configurazione digita ##002#, che cancella tutte le deviazioni, segreteria compresa. Per riattivare la segreteria digita **004* seguito dal suo numero e #. Con iliad ##002# disattiva anche l'SMS delle chiamate perse: per riattivare l'SMS e la segreteria digita **62*+393518995012#, non 004.", ricette: [
     ["normale", [
       ["Accende l'avviso di chiamata", ["", "*43#"]]]],
     ["normaleSeg", [
@@ -321,7 +322,7 @@ function operatori() {
 }
 const $ = id => document.getElementById(id);
 // Divide una frase e mette in evidenza i codici che contiene.
-const conCodici = testo => testo.split(/([*#]+\d[\d*#]*(?:numero#)?)/).filter(Boolean).map(t => /^[*#]+\d/.test(t) ? el("span", t, "cod") : t);
+const conCodici = testo => testo.split(/([*#]+\d[\d*#+]*(?:numero#)?)/).filter(Boolean).map(t => /^[*#]+\d/.test(t) ? el("span", t, "cod") : t);
 const el = (tag, testo, classe) => { const e = document.createElement(tag); if (testo && (tag === "p" || tag === "dd" || classe === "tenue")) e.append(...conCodici(testo)); else if (testo) e.textContent = testo; if (classe) e.className = classe; return e; };
 const cifre = testo => testo.replace(/[^\d+]/g, "");
 const pulito = id => cifre($(id).value);
@@ -456,6 +457,13 @@ function perdeSms(op, voluta, seg) {
   if (op === "WindTre") return numeri.some(n => n !== seg);
   return op === "ho." && numeri.length > 0;
 }
+// Con iliad ##002# spegne anche l'SMS delle chiamate perse, che dipende dalla segreteria a telefono spento.
+function smsDopoCancella(voluta, seg) {
+  const inizio = "Con iliad questo codice disattiva anche l'SMS delle chiamate perse. ";
+  if (!perdeSms("iliad", voluta, seg)) return inizio + "Uno dei passi successivi lo riattiva.";
+  if (Object.keys(voluta).length) return inizio + "Con la configurazione scelta l'SMS resta disattivato.";
+  return `${inizio}Per riattivarlo, insieme alla segreteria, digita alla fine **62*${seg}#.`;
+}
 // c: {op, segreteria, altro, stato: {21: {v: "no"|"si"|"boh", num}, …, 43: {v}}, iniziale: come stato, iphone}
 function piano(scopo, c) {
   const voluta = {}, passi = [], note = [], dopo = [];
@@ -478,7 +486,7 @@ function piano(scopo, c) {
 
   const stato = n => c.stato[n] || {v: "boh"};
   const diverse = Object.keys(DEVIAZIONI).filter(n => stato(n).v === "boh" || (stato(n).v === "si" && !(voluta[n] && stesso(stato(n).num, voluta[n]))));
-  if (diverse.length) passi.push({testo: "Cancella tutte le deviazioni, segreteria compresa", codice: "##002#"});
+  if (diverse.length) passi.push({testo: "Cancella tutte le deviazioni, segreteria compresa", nota: c.op === "iliad" && smsDopoCancella(voluta, seg), codice: "##002#"});
   const usaSeg = SCOPI[scopo].segreteria || inSegreteria || (scopo === "avvisi" && c.op === "iliad");
   if (usaSeg && c.op === "Fastweb") passi.push({testo: "Chiama il 4141 e imposta il PIN della segreteria, se non l'hai mai fatto", codice: "4141"});
   const coopIphone = usaSeg && c.op === "CoopVoce" && c.iphone;
